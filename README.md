@@ -38,7 +38,7 @@ Aplicação desktop/web para controle, lançamento mensal e geração de relató
 
 ### 1. Clone o repositório
 ```bash
-git clone https://github.com/seu-usuario/SRI-demo.git
+git clone https://github.com/neylucas/SRI-demo.git
 cd SRI-demo
 ```
 
