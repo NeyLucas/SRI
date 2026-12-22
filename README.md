@@ -6,6 +6,22 @@ Aplicação desktop/web para controle, lançamento mensal e geração de relató
 
 ---
 
+## Screenshots
+
+### Lançamentos do Mês
+![Tela de Lançamentos do Mês](docs/screenshots/01-lancamentos.png)
+*Lançamento mensal de leituras de impressoras e registro de comandas avulsas com cálculo automático do total.*
+
+### Histórico Mensal
+![Tela de Histórico Mensal](docs/screenshots/02-historico-mensal.png)
+*Resumo consolidado do mês fechado com indicadores de custo por categoria, total de páginas e tabela completa de lançamentos.*
+
+### Relatório em PDF
+![Relatório Mensal em PDF](docs/screenshots/03-relatorio-pdf.png)
+*Relatório mensal exportado em PDF (paisagem) com resumo financeiro, detalhamento por impressora/comanda e campo de assinatura.*
+
+---
+
 ## Funcionalidades
 
 - **Lançamentos de Consumo:** Registro mensal por impressora com preenchimento automático da leitura anterior a partir do fechamento do mês passado e cálculo instantâneo do custo por página.
