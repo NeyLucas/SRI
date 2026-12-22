@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Banco de dados e dados locais
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# Build / Executável
+build/
+dist/
+*.spec
+*.exe
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# PDFs temporários
+web/*.pdf
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRI - Sistema de Relatórios de Impressoras</title>
+    <!-- Ícone da janela e barra de tarefas -->
+    <link rel="icon" type="image/x-icon" href="assets/app-icon.ico">
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Importar o Eel -->
+    <script type="text/javascript" src="/eel.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="assets/logo-sri.png" alt="Logo SRI" id="logo-img">
+                </div>
+                <h1>SRI</h1>
+                <p>Sistema de Relatórios<br>de Impressoras</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-target="tela-lancamentos">
+                    <span class="icon">📋</span> Lançamentos
+                </button>
+                <button class="nav-btn" data-target="tela-historico">
+                    <span class="icon">📊</span> Histórico
+                </button>
+                <button class="nav-btn" data-target="tela-configuracoes">
+                    <span class="icon">⚙️</span> Configurações
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>v1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- TELA: LANÇAMENTOS -->
+            <section id="tela-lancamentos" class="screen active">
+                <div class="screen-header">
+                    <h2>Lançamentos do Mês</h2>
+                    <div class="header-controls">
+                        <label for="mes-lancamento">Período:</label>
+                        <!-- Month Picker Nativo -->
+                        <input type="month" id="mes-lancamento" class="input-month">
+                    </div>
+                </div>
+
+                <div class="lancamentos-container">
+                    <!-- Formulários -->
+                    <div class="forms-panel">
+                        <!-- Form Impressora -->
+                        <div class="card form-card">
+                            <div class="card-header blue">
+                                <h3>🖨️ Consumo de Impressora</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>Impressora</label>
+                                    <select id="select-impressora">
+                                        <option value="">Selecione...</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label>Código de Série</label>
+                                        <input type="text" id="imp-codigo" disabled>
+                                    </div>
+                                    <div class="form-group half">
+                                        <label>Setor</label>
+                                        <input type="text" id="imp-setor" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Leitura Anterior</label>
+                                    <input type="number" id="imp-leitura-ant">
+                                </div>
+                                <div class="form-group">
+                                    <label>Leitura Atual</label>
+                                    <input type="number" id="imp-leitura-atual">
+                                </div>
+                                <div style="display: flex; gap: 10px; width: 100%;">
+                                    <button id="btn-cancelar-consumo" class="btn btn-gray"
+                                        style="display: none; flex: 1;">Cancelar</button>
+                                    <button id="btn-salvar-consumo" class="btn btn-blue" style="flex: 1;">Salvar
+                                        Consumo</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Comanda -->
+                        <div class="card form-card">
+                            <div class="card-header green">
+                                <h3>📝 Registro de Comanda</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>Nome / Comanda</label>
+                                    <input type="text" id="cmd-nome" placeholder="Ex: Gráfica Rápida">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label>Tipo Consumo</label>
+                                        <input type="text" id="cmd-tipo" placeholder="Ex: Cartões">
+                                    </div>
+                                    <div class="form-group half">
+                                        <label>Setor</label>
+                                        <input type="text" id="cmd-setor" placeholder="Ex: Financeiro">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Valor (R$)</label>
+                                    <input type="text" id="cmd-valor" placeholder="Ex: 150,00">
+                                </div>
+                                <div style="display: flex; gap: 10px; width: 100%;">
+                                    <button id="btn-cancelar-comanda" class="btn btn-gray"
+                                        style="flex: 1; height: 36px; margin-top: 76px;">Cancelar</button>
+                                    <button id="btn-salvar-comanda" class="btn btn-green"
+                                        style="flex: 1; margin-top: 76px;">Salvar
+                                        Comanda</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Lançamentos -->
+                    <div class="list-panel">
+                        <div class="card" style="display: flex; flex-direction: column; flex: 1; min-height: 0;">
+                            <div class="card-header yellow">
+                                <h3 style="color: #333;">Registros do Mês</h3>
+                            </div>
+                            <div class="card-body no-padding"
+                                style="display: flex; flex-direction: column; flex: 1; min-height: 0;">
+                                <div class="table-container" style="flex: 1; max-height: none;">
+                                    <table class="table" id="tabela-lancamentos">
+                                        <thead>
+                                            <tr>
+                                                <th>Tipo</th>
+                                                <th>Descrição</th>
+                                                <th>Série</th>
+                                                <th>Tipo Consumo</th>
+                                                <th>L. Anterior</th>
+                                                <th>L. Atual</th>
+                                                <th>Consumo</th>
+                                                <th>Valor (R$)</th>
+                                                <th>Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Preenchido via JS -->
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th colspan="7" style="text-align: right; padding-right: 15px;">Total do Mês:</th>
+                                                <th id="total-lancamentos">R$ 0,00</th>
+                                                <th></th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ações de finalização do mês -->
+                        <div class="list-actions"
+                            style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+                            <button id="btn-apagar-mes" class="btn btn-red">
+                                Limpar Registros
+                            </button>
+                            <button id="btn-finalizar-mes" class="btn btn-primary">
+                                Salvar Relatório
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TELA: HISTÓRICO -->
+            <section id="tela-historico" class="screen">
+                <div class="screen-header">
+                    <h2>Histórico</h2>
+                    <div class="header-controls">
+                        <label for="mes-historico">Mês:</label>
+                        <!-- Month Picker Nativo -->
+                        <input type="month" id="mes-historico" class="input-month">
+                    </div>
+                </div>
+
+                <div class="historico-container">
+                    <div class="cards-resumo">
+                        <div class="resumo-card">
+                            <span class="resumo-label">IMPRESSORAS</span>
+                            <span class="resumo-valor blue-text" id="resumo-imp">R$ 0,00</span>
+                        </div>
+                        <div class="resumo-card">
+                            <span class="resumo-label">COMANDAS</span>
+                            <span class="resumo-valor green-text" id="resumo-cmd">R$ 0,00</span>
+                        </div>
+                        <div class="resumo-card">
+                            <span class="resumo-label">TOTAL PÁGINAS</span>
+                            <span class="resumo-valor gray-text" id="resumo-pag">0</span>
+                        </div>
+                        <div class="resumo-card destaque">
+                            <span class="resumo-label">CUSTO TOTAL DO MÊS</span>
+                            <span class="resumo-valor red-text" id="resumo-total">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <div class="export-actions">
+                        <button id="btn-export-pdf" class="btn btn-blue">Imprimir
+                            Relatório</button>
+                        <button id="btn-export-excel" class="btn btn-green">Exportar
+                            Excel</button>
+                    </div>
+
+                    <div class="card mt-15" style="display: flex; flex-direction: column; flex: 1; min-height: 0;">
+                        <div class="card-header blue">
+                            <h3>Lançamentos Finalizados</h3>
+                        </div>
+                        <div class="card-body no-padding"
+                            style="display: flex; flex-direction: column; flex: 1; min-height: 0;">
+                            <div class="table-container" style="flex: 1; max-height: none;">
+                                <table class="table table-full" id="tabela-historico">
+                                    <thead>
+                                        <tr>
+                                            <th>TIPO</th>
+                                            <th>DESCRIÇÃO / MODELO</th>
+                                            <th>TIPO CONSUMO</th>
+                                            <th>SETOR</th>
+                                            <th>SÉRIE</th>
+                                            <th>L. ANTERIOR</th>
+                                            <th>L. ATUAL</th>
+                                            <th>CONSUMO</th>
+                                            <th>CUSTO (R$)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Preenchido via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: center; margin-top: 15px;">
+                        <button id="btn-excluir-mes-historico" class="btn btn-red" style="display: none;"> Excluir
+                            Lançamento do Mês</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TELA: CONFIGURAÇÕES -->
+            <section id="tela-configuracoes" class="screen">
+                <div class="screen-header">
+                    <h2>Configurações</h2>
+                </div>
+
+                <div class="config-container">
+                    <div
+                        style="display: flex; flex-direction: column; gap: 20px; align-items: center; padding-bottom: 30px;">
+
+                        <!-- Gerenciar Impressoras -->
+                        <div class="card config-card" style="width: 90%; display: flex; flex-direction: column;">
+                            <div class="card-header blue">
+                                <h3>🖨️ Gerenciar Impressoras</h3>
+                            </div>
+                            <div class="card-body" style="flex: 1; display: flex; flex-direction: column;">
+                                <div class="form-row align-end" style="flex-wrap: wrap;">
+                                    <div class="form-group" style="flex: 1; min-width: 150px;">
+                                        <label>Nome</label>
+                                        <input type="text" id="cfg-imp-nome">
+                                    </div>
+                                    <div class="form-group" style="flex: 1; min-width: 120px;">
+                                        <label>Código de Série</label>
+                                        <input type="text" id="cfg-imp-codigo">
+                                    </div>
+                                    <div class="form-group" style="flex: 1; min-width: 150px;">
+                                        <label>Setor</label>
+                                        <input type="text" id="cfg-imp-setor">
+                                    </div>
+                                    <div class="form-group"
+                                        style="display: flex; flex-direction: row; align-items: flex-end; gap: 10px;">
+                                        <button id="btn-cancel-cfg-imp" class="btn btn-gray"
+                                            style="display: none; width: 80px; padding: 8px; height: 38px;">Cancelar</button>
+                                        <button id="btn-salvar-cfg-imp" class="btn btn-blue"
+                                            style="width: 80px; padding: 8px; height: 38px;">Salvar</button>
+                                        <input type="hidden" id="cfg-imp-id">
+                                    </div>
+                                </div>
+
+                                <div class="mt-15 table-container" style="flex: 1;">
+                                    <table class="table" id="tabela-cfg-imp">
+                                        <thead>
+                                            <tr>
+                                                <th>Nome</th>
+                                                <th>Série</th>
+                                                <th>Setor</th>
+                                                <th>Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lado Direito: Valor por Página e Limpeza -->
+                        <div class="config-right"
+                            style="width: 90%; display: flex; flex-direction: row; gap: 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
+
+                            <!-- Valor por Página -->
+                            <div class="card config-card"
+                                style="flex: 1; min-width: 280px; height: 180px; display: flex; flex-direction: column;">
+                                <div class="card-header green">
+                                    <h3>💰 Valor por Página</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p class="text-muted mb-10" style="text-align: left;">Usado no cálculo de consumo.
+                                    </p>
+                                    <div class="form-row align-end" style="justify-content: center;">
+                                        <div class="form-group" style="flex: 0 1 auto;">
+                                            <label>Valor (R$)</label>
+                                            <input type="text" id="cfg-valor-pagina"
+                                                style="max-width: 150px; text-align: center;">
+                                        </div>
+                                        <div class="form-group" style="flex: 0 1 auto;">
+                                            <button id="btn-salvar-valor" class="btn btn-green">Salvar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Modo Administrador -->
+                            <div class="card config-card"
+                                style="flex: 1; min-width: 280px; height: 180px; display: flex; flex-direction: column;">
+                                <div class="card-header blue">
+                                    <h3>🛡️ Modo Administrador</h3>
+                                </div>
+                                <div class="card-body" style="text-align: center;">
+                                    <p class="text-muted mb-10" id="admin-status-text" style="text-align: left;">
+                                        Desativado. Ative para permissões
+                                        avançadas.</p>
+                                    <button id="btn-toggle-admin" class="btn btn-blue" style="margin-top: 24px;">Ativar
+                                        Modo Admin</button>
+                                </div>
+                            </div>
+
+                            <!-- Limpeza do Banco -->
+                            <div class="card config-card border-red"
+                                style="flex: 1; min-width: 280px; height: 180px;display: flex; flex-direction: column;">
+                                <div class="card-header red">
+                                    <h3>⚠️ Limpeza Total do Banco</h3>
+                                </div>
+                                <div class="card-body" style="text-align: center;">
+                                    <p class="text-danger mb-10" style="text-align: left;">Irá excluir TODOS os dados de
+                                        lançamentos do sistema.
+                                    </p>
+                                    <button id="btn-abrir-modal-limpeza" class="btn btn-gray mt-15"
+                                        style="margin-top: 1px;" disabled>Limpar Todo
+                                        o Banco</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Dialog / Modal de Limpeza -->
+    <dialog id="modal-limpeza" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚠️ Confirmar Limpeza</h3>
+                <button id="btn-close-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="text-danger mb-15">
+                    ATENÇÃO: Esta ação excluirá TODOS os lançamentos, históricos e impressoras.
+                    Os dados iniciais serão recarregados.
+                </p>
+                <div class="form-group">
+                    <label>Digite EXCLUIR para confirmar</label>
+                    <input type="text" id="modal-confirm-text">
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="modal-check">
+                    <label for="modal-check">Confirmo que desejo excluir todos os dados</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-modal" class="btn btn-gray">Cancelar</button>
+                <button id="btn-confirm-limpeza" class="btn btn-red">Apagar Tudo</button>
+            </div>
+        </div>
+    </dialog>
+
+
+
+    <!-- Generic Confirm Modal -->
+    <dialog id="modal-confirm" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-confirm-title">Confirmar</h3>
+                <button id="btn-close-confirm-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-confirm-msg"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-confirm-modal" class="btn btn-gray">Cancelar</button>
+                <button id="btn-ok-confirm-modal" class="btn btn-blue">Confirmar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Modal Senha Admin -->
+    <dialog id="modal-admin-senha" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Autenticação</h3>
+                <button id="btn-close-admin-senha" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Senha de Administrador</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <input type="password" id="input-admin-senha" style="width: 100%; padding-right: 40px;">
+                        <button type="button" id="btn-toggle-senha" style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; color: #666; padding: 0; display: flex; align-items: center;" tabindex="-1">
+                            <span id="icon-toggle-senha">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </span>
+                        </button>
+                    </div>
+                    <small id="capslock-warning" style="display: none; color: #d9534f; margin-top: 5px; font-weight: bold;">⚠️ Caps Lock ativado!</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-admin-senha" class="btn btn-gray">Cancelar</button>
+                <button id="btn-confirm-admin-senha" class="btn btn-blue">Entrar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
